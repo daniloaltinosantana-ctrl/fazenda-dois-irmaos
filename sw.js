@@ -1,5 +1,5 @@
 // texturas e modelos ficam no aparelho; o programa busca sempre a versão nova e usa a guardada sem internet
-const C = 'fazenda-28', A = 'fazenda-pecas-1';
+const C = 'fazenda-32', A = 'fazenda-pecas-1';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('fazenda-') && n !== C && n !== A).map(n => caches.delete(n)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => {
